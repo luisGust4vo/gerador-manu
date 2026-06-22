@@ -2,46 +2,146 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Gerador de Link Farm</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links da Manu ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: Arial, sans-serif;
-      max-width: 700px;
-      margin: 40px auto;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 60%, #fce4ec 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
     }
 
-    input, button {
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px 28px;
       width: 100%;
-      padding: 12px;
-      margin-top: 10px;
-      font-size: 16px;
-      box-sizing: border-box;
+      max-width: 500px;
+      box-shadow: 0 8px 32px rgba(233, 30, 99, 0.13);
     }
 
-    button {
-      cursor: pointer;
-      font-weight: bold;
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
     }
+
+    .header .emoji { font-size: 42px; }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #c2185b;
+      margin-top: 8px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #bbb;
+      margin-top: 4px;
+    }
+
+    .grupo { margin-top: 18px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e91e63;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      border: 2px solid #f8bbd0;
+      border-radius: 12px;
+      outline: none;
+      color: #444;
+      transition: border 0.2s;
+    }
+
+    input:focus { border-color: #e91e63; }
+
+    input[readonly] {
+      background: #fce4ec;
+      color: #c2185b;
+      font-weight: 600;
+    }
+
+    .btn-gerar {
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      font-size: 15px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      background: linear-gradient(135deg, #e91e63, #f06292);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-gerar:active { transform: scale(0.98); opacity: 0.88; }
 
     .resultado {
-      margin-top: 20px;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 2px dashed #f8bbd0;
     }
+
+    .btn-copiar {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 15px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      background: #fff;
+      color: #e91e63;
+      border: 2px solid #e91e63;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-copiar:active { transform: scale(0.98); background: #fce4ec; }
   </style>
 </head>
 <body>
-  <h2>Gerador de link afiliado Farm</h2>
+  <div class="card">
+    <div class="header">
+      <div class="emoji">🌸</div>
+      <h2>Links da Manu</h2>
+      <p class="subtitle">Gera seu link de afiliada Farm rapidinho ✨</p>
+    </div>
 
-  <label>Cole o link original:</label>
-  <input id="linkOriginal" placeholder="Cole o link aqui">
+    <div class="grupo">
+      <label>Cole o link original</label>
+      <input id="linkOriginal" placeholder="https://www.farmrio.com.br/...">
+    </div>
 
-  <button onclick="gerarLink()">Gerar link</button>
+    <button class="btn-gerar" onclick="gerarLink()">Gerar link 🔗</button>
 
-  <div class="resultado">
-    <label>Link final:</label>
-    <input id="linkFinal" readonly>
-
-    <button onclick="copiarLink()">Copiar link</button>
+    <div class="resultado">
+      <div class="grupo">
+        <label>Seu link de afiliada</label>
+        <input id="linkFinal" readonly placeholder="Aparece aqui após gerar">
+      </div>
+      <button class="btn-copiar" onclick="copiarLink()">Copiar link 📋</button>
+    </div>
   </div>
 
   <script>
@@ -57,13 +157,8 @@
 
       try {
         const url = new URL(input);
-
-        // Remove todos os parâmetros antigos
         url.search = "";
-
-        // Adiciona o código dela
         url.searchParams.set("utm_campaign", codigoCampanha);
-
         document.getElementById("linkFinal").value = url.toString();
       } catch (e) {
         alert("Link inválido.");
@@ -84,7 +179,9 @@
 
       navigator.clipboard.writeText(linkFinal)
         .then(() => {
-          alert("Link copiado!");
+          const btn = document.querySelector('.btn-copiar');
+          btn.textContent = 'Copiado! ✅';
+          setTimeout(() => btn.textContent = 'Copiar link 📋', 2000);
         })
         .catch(() => {
           alert("Não consegui copiar automaticamente. O link foi selecionado, aperte Ctrl+C.");
