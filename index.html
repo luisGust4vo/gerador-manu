@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Link Farm</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .resultado {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Gerador de link afiliado Farm</h2>
+
+  <label>Cole o link original:</label>
+  <input id="linkOriginal" placeholder="Cole o link aqui">
+
+  <button onclick="gerarLink()">Gerar link</button>
+
+  <div class="resultado">
+    <label>Link final:</label>
+    <input id="linkFinal" readonly>
+
+    <button onclick="copiarLink()">Copiar link</button>
+  </div>
+
+  <script>
+    const codigoCampanha = "7H9233";
+
+    function gerarLink() {
+      const input = document.getElementById("linkOriginal").value.trim();
+
+      if (!input) {
+        alert("Cole um link primeiro.");
+        return;
+      }
+
+      try {
+        const url = new URL(input);
+
+        // Remove todos os parâmetros antigos
+        url.search = "";
+
+        // Adiciona o código dela
+        url.searchParams.set("utm_campaign", codigoCampanha);
+
+        document.getElementById("linkFinal").value = url.toString();
+      } catch (e) {
+        alert("Link inválido.");
+      }
+    }
+
+    function copiarLink() {
+      const campo = document.getElementById("linkFinal");
+      const linkFinal = campo.value;
+
+      if (!linkFinal) {
+        alert("Gere o link primeiro.");
+        return;
+      }
+
+      campo.select();
+      campo.setSelectionRange(0, 99999);
+
+      navigator.clipboard.writeText(linkFinal)
+        .then(() => {
+          alert("Link copiado!");
+        })
+        .catch(() => {
+          alert("Não consegui copiar automaticamente. O link foi selecionado, aperte Ctrl+C.");
+        });
+    }
+  </script>
+</body>
+</html>
